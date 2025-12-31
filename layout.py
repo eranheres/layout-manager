@@ -302,19 +302,66 @@ def quit_app(app_name: str) -> bool:
         return False
 
 
-def set_window_position(app_name: str, window_index: int, x: int, y: int, width: int, height: int) -> bool:
-    """Set position and size of a specific window."""
+def get_app_windows_sorted(app_name: str) -> list:
+    """Get windows for an app, sorted by position (left to right, top to bottom).
+
+    Returns list of dicts with 'sys_index' (System Events index) and position info.
+    This matches the ordering used during capture.
+    """
+    script = f'''
+    const app = Application("System Events").processes.byName("{app_name}");
+    const windows = [];
+    try {{
+        const appWindows = app.windows();
+        for (let j = 0; j < appWindows.length; j++) {{
+            try {{
+                const win = appWindows[j];
+                const pos = win.position();
+                const size = win.size();
+                windows.push({{
+                    sys_index: j,
+                    x: pos[0],
+                    y: pos[1],
+                    width: size[0],
+                    height: size[1]
+                }});
+            }} catch (e) {{}}
+        }}
+    }} catch (e) {{}}
+    JSON.stringify(windows);
+    '''
+    try:
+        output = run_jxa(script)
+        windows = json.loads(output)
+        # Sort by position (left to right, top to bottom) - same as capture
+        windows.sort(key=lambda w: (w["x"], w["y"]))
+        return windows
+    except:
+        return []
+
+
+def set_window_position(app_name: str, window_order: int, x: int, y: int, width: int, height: int) -> bool:
+    """Set position and size of a window by its position-based order.
+
+    The 'order' is based on position sorting (left to right, top to bottom),
+    matching how windows are ordered during capture.
+    """
+    # Get current windows sorted by position (same ordering as capture)
+    windows = get_app_windows_sorted(app_name)
+
+    if window_order < 1 or window_order > len(windows):
+        return False
+
+    # Map position-based order to actual System Events index
+    sys_index = windows[window_order - 1]["sys_index"]
+
     script = f'''
     tell application "System Events"
         tell process "{app_name}"
-            if (count of windows) > {window_index} then
-                set win to window {window_index + 1}
-                set position of win to {{{x}, {y}}}
-                set size of win to {{{width}, {height}}}
-                return "ok"
-            else
-                return "no window"
-            end if
+            set win to window {sys_index + 1}
+            set position of win to {{{x}, {y}}}
+            set size of win to {{{width}, {height}}}
+            return "ok"
         end tell
     end tell
     '''
@@ -418,9 +465,7 @@ def restore_layout(config_file: str = DEFAULT_CONFIG):
                 width = pos.get("width", 800)
                 height = pos.get("height", 600)
                 
-                window_index = order - 1  # Convert 1-based order to 0-based index
-                
-                success = set_window_position(app_name, window_index, abs_x, abs_y, width, height)
+                success = set_window_position(app_name, order, abs_x, abs_y, width, height)
                 if success:
                     print(f"    Window {order}: positioned at ({abs_x}, {abs_y})")
                 else:
