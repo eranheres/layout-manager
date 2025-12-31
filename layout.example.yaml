@@ -1,0 +1,124 @@
+# Window Layout Configuration
+# 
+# This is a sample configuration showing the format.
+# Run 'python layout.py capture' to generate your actual layout.
+#
+# INSTRUCTIONS:
+# - 'monitor': which monitor (left/right based on physical position)
+# - 'space': which desktop/Space number (1, 2, 3, etc.)
+# - 'order': for apps with multiple windows, which window this is (1st, 2nd, etc.)
+# - 'position': x/y relative to monitor top-left, plus width/height
+# - 'title_hint': helps you identify which window is which (not used for matching)
+#
+# IMPORTANT:
+# - Spaces are per-monitor in macOS
+# - Windows are matched by app name + order (not title)
+# - If an app isn't running, it will be launched
+# - If an app needs to switch spaces, it may be quit and relaunched
+
+monitors:
+  - name: left
+    index: 0
+    width: 1920
+    height: 1080
+    x: 0
+    y: 0
+  - name: right
+    index: 1
+    width: 2560
+    height: 1440
+    x: 1920
+    y: 0
+
+apps:
+  # Example: Slack on left monitor, left half of screen
+  - name: Slack
+    windows:
+      - order: 1
+        monitor: left
+        space: 1
+        position:
+          x: 0
+          y: 25
+          width: 960
+          height: 1055
+        title_hint: "Slack - MyWorkspace"
+
+  # Example: VS Code with two windows on different monitors
+  - name: Code
+    windows:
+      - order: 1
+        monitor: right
+        space: 1
+        position:
+          x: 0
+          y: 25
+          width: 1280
+          height: 1415
+        title_hint: "project-folder"
+      - order: 2
+        monitor: right
+        space: 2
+        position:
+          x: 0
+          y: 25
+          width: 2560
+          height: 1415
+        title_hint: "another-project"
+
+  # Example: Safari on left monitor, space 2
+  - name: Safari
+    windows:
+      - order: 1
+        monitor: left
+        space: 2
+        position:
+          x: 0
+          y: 25
+          width: 1920
+          height: 1055
+        title_hint: ""
+
+  # Example: Terminal with multiple windows
+  - name: Terminal
+    windows:
+      - order: 1
+        monitor: left
+        space: 1
+        position:
+          x: 960
+          y: 25
+          width: 960
+          height: 527
+        title_hint: "zsh"
+      - order: 2
+        monitor: left
+        space: 1
+        position:
+          x: 960
+          y: 552
+          width: 960
+          height: 528
+        title_hint: "zsh"
+
+  # Example: Finder windows
+  - name: Finder
+    windows:
+      - order: 1
+        monitor: right
+        space: 1
+        position:
+          x: 1280
+          y: 25
+          width: 640
+          height: 700
+        title_hint: "Documents"
+      - order: 2
+        monitor: right
+        space: 1
+        position:
+          x: 1280
+          y: 725
+          width: 640
+          height: 690
+        title_hint: "Downloads"
