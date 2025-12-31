@@ -24,17 +24,59 @@ monitors:
   x: 0
   y: 0
 apps:
-- name: iTerm2
+# Left first 
+- name: Google Chrome
   windows:
   - order: 1
+    monitor: left
+    space: 1
+    position:
+      x: 8
+      y: 736
+      width: 1269
+      height: 696
+    title_hint: 'Inbox (5) - eranh@fire-arc.com - FireArc Ltd Mail '
+  - order: 2
+    monitor: left
+    space: 1
+    position:
+      x: 1283
+      y: 736
+      width: 1269
+      height: 696
+    title_hint: FireArc Ltd - Calendar - Week of December 28, 2025
+  - order: 3
     monitor: right
     space: 1
     position:
-      x: 93
-      y: 32
-      width: 2375
-      height: 1332
-    title_hint: NVIM_APPNAME=not-lazy-vim \nvim .
+      x: 8
+      y: 658
+      width: 2536
+      height: 776
+    title_hint: Sign in to your account - Google Chrome - Eran  (f
+- name: Slack
+  windows:
+  - order: 1
+    monitor: left
+    space: 1
+    position:
+      x: 7
+      y: 33
+      width: 1269
+      height: 696
+    title_hint: Ayala Bachrach (DM) - Fire Arc - 5 new items - Sla
+- name: WhatsApp
+  windows:
+  - order: 1
+    monitor: left
+    space: 1
+    position:
+      x: 1284
+      y: 33
+      width: 1268
+      height: 695
+    title_hint: ‎WhatsApp
+# Left second 
 - name: Finder
   windows:
   - order: 1
@@ -48,43 +90,56 @@ apps:
     title_hint: ⁨Desktop⁩ — Local
   - order: 2
     monitor: left
-    space: 1
+    space: 2
     position:
       x: 1281
       y: 765
       width: 1265
       height: 662
     title_hint: layout_manager
-- name: Google Chrome
-  windows:
-  - order: 1
-    monitor: right
-    space: 1
-    position:
-      x: 697
-      y: 151
-      width: 1294
-      height: 1415
-    title_hint: Claude - Google Chrome - Eran
 - name: Claude
   windows:
   - order: 1
     monitor: left
-    space: 1
+    space: 2
     position:
       x: 3
       y: 29
       width: 1274
       height: 1396
     title_hint: Claude
-- name: Obsidian
+# right first
+- name: monday.com
   windows:
   - order: 1
     monitor: right
     space: 1
     position:
-      x: 1280
-      y: 398
-      width: 1809
-      height: 1370
-    title_hint: New tab - second-brain - Obsidian v1.10.6
+      x: 0
+      y: 25
+      width: 2543
+      height: 628
+    title_hint: monday.com
+# right second 
+- name: obsidian
+  windows:
+  - order: 1
+    monitor: right
+    space: 3
+    position:
+      x: 0
+      y: 25
+      width: 2543
+      height: 628
+    title_hint: monday.com
+- name: iTerm2 
+  windows:
+  - order: 1
+    monitor: right
+    space: 3
+    position:
+      x: 0
+      y: 25
+      width: 2543
+      height: 1028
+    title_hint: iTerm2 
